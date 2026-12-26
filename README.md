@@ -23,19 +23,30 @@ python -m http.server 8765
 
 Then open http://localhost:8765.
 
+For live syncing, RSVPs, exports and the Operations & Export Studio, run the Node server instead (stop the other one first, as both use port 8765):
+
+```
+node server/index.mjs
+```
+
+The server has no sign-in, so keep it on your own computer or a trusted network. Optional AI keys are listed in [docs/API.md](docs/API.md).
+
 ## Where data is saved
 
 | Where the page runs | Where changes are saved |
 | --- | --- |
 | Local file, local server or ordinary web host | That browser only (`localStorage`) |
+| Node server | `data/db.json` on the server, shared live with everyone connected |
 | Published as a Claude artifact with the `db` capability | A database shared with the page's editors |
 
-"Ask Claude to compare", "Improve with Claude", "Suggest topics with Claude" and "Search the web for more rooms" appear only in a Claude artifact with the `sample` capability. Everything else works anywhere.
+"Ask Claude to compare", "Improve with Claude", "Suggest topics with Claude" and "Search the web for more rooms" appear in a Claude artifact with the `sample` capability, and on the Node server. Some need an AI key there: see [docs/FEATURES.md](docs/FEATURES.md).
 
 ## Read next
 
 - [docs/FEATURES.md](docs/FEATURES.md): everything the app does, and what it doesn't
 - [docs/CONTEXT.md](docs/CONTEXT.md): what AI Baithak is, its rules, and why the app works as it does
+- [docs/API.md](docs/API.md): the Node server, its endpoints and AI keys
+- [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md): colours, type and components
 - [docs/DATA.md](docs/DATA.md): how topics, venues and scores are defined, and how to change them
 - [CONTRIBUTING.md](CONTRIBUTING.md): how to make and check a change
 - [CLAUDE.md](CLAUDE.md): short instructions for AI coding assistants

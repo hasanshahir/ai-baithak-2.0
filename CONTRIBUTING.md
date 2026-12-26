@@ -9,7 +9,13 @@ Corrections to venue facts are as useful as code.
 
 ## Check before you open a pull request
 
-There are no automated tests yet, so check by hand:
+Run the server checks, which use a temporary data file:
+
+```
+node tests/smoke.mjs
+```
+
+The page itself has no automated tests, so check by hand:
 
 - All five tabs open with no errors in the browser console.
 - Moving a slider reorders the topics, and voting changes the count.

@@ -1,11 +1,21 @@
 # Features
 
-Everything the session planner does today. For how the scoring and data work, see [DATA.md](DATA.md).
+Everything the session planner does today. For how the scoring and data work, see [DATA.md](DATA.md). For the server's endpoints, see [API.md](API.md).
 
-## Pinboard
+## Three ways to run it
 
-- Five sticky notes at the top show the current topic, speaker, room, date and search listing, with the status of each.
-- Each note opens its section. Sections can be linked to directly: `#topic`, `#speaker`, `#venue`, `#plan`, `#reach`.
+| | Plain page | Node server | Claude artifact |
+| --- | --- | --- | --- |
+| How | Open `index.html` | `node server/index.mjs` | Private page on claude.ai |
+| Core planner | Yes | Yes | Yes |
+| Saves to | This browser | A file on the server, updated live for everyone connected | A database shared with editors \* |
+| Operations & Export Studio | No | Yes | No |
+| AI buttons | Copy a prompt instead | Some need an AI key (see below) | Yes \* |
+
+## Overview board
+
+- Five cards at the top show the current topic, speaker, room, date and search listing, with the status of each.
+- Each card opens its section, and so does the menu fixed to the top of the page. Sections can be linked to directly: `#topic`, `#speaker`, `#venue`, `#plan`, `#reach`.
 - Until a topic is picked, the top-scoring one stands in and is labelled "Leading by score".
 
 ## Suggested picks
@@ -84,25 +94,67 @@ Everything the session planner does today. For how the scoring and data work, se
 - The speaker's name is left out unless you tick the box.
 - **Improve with Claude** rewrites the listing. \*
 
+## Operations & Export Studio (Node server only)
+
+A panel under the overview board with five tabs.
+
+**Readiness & Date**
+- A readiness score out of 100: topic 20, speaker 30, room 30, date 20, with a list of what is blocking it.
+- A date check for Ramadan, Eid, Ashura, public holidays, Friday prayers and weekdays, with other dates to try. Islamic dates are estimates.
+
+**Speakers & Co-Host**
+- Reads a candidate's GitHub profile or web page and suggests which requirements it may support. It never suggests more than "some evidence", so a person still has to check.
+- Suggests pairs of candidates who cover the topic together.
+
+**RSVPs**
+- Add attendees with their level, whether they bring a laptop, an idea and a contact.
+- A waitlist starts when the room is full. Cancelling a confirmed seat moves up whoever has waited longest.
+- Check people in, and see totals and a suggested audience level.
+
+**Outreach**
+- Nine ready-written messages: venue request, 48-hour follow-up, speaker invite, co-host invite, WhatsApp announcement, Roman Urdu invite, LinkedIn post, X thread and thank-you.
+- Copy each one, or open it as a draft in WhatsApp or, where offered, email.
+
+**Exports & Archive**
+- Calendar file, session brief, printable run sheet, venue list, attendee list without contacts, and a public snapshot without speakers.
+- Compare ai-baithak.com with the built-in session list.
+- Archive a session with attendance and notes, which also updates the venue's history. **Ticking "reset for next session" deletes all RSVPs** and moves the date on about three weeks, so export the list first. The export leaves out contacts, so note down any you need.
+
+Also available through the API but not in the studio: one vote per voter ID, venue follow-up reminders, session analytics, backup import and an activity log.
+
+### AI on the server
+
+- With a key in `.env` for Anthropic, OpenAI, Gemini or OpenRouter, the AI buttons use that service. The page still calls the result Claude's, whichever service answered.
+- Without a key:
+  - "Suggest topics with Claude" picks from a built-in list of ideas.
+  - "Search the web for more rooms" uses a built-in venue list and OpenStreetMap.
+  - "Ask Claude to compare" and "Improve with Claude" don't work and show an error. The rule-based suggestions still do.
+
+### Before you put the server online
+
+It runs on your own computer by default. It has no sign-in, and it accepts requests from any website. Anyone who can reach it can read and change speaker assessments and attendee contacts, so don't expose it publicly as it is.
+
 ## Saving and sharing
 
 - Choices save automatically and are there after a reload.
 - On a local or ordinary web page, they stay in that browser.
+- On the Node server, they go into `data/db.json`, which is kept out of the repository, and appear live for everyone connected.
 - In the Claude artifact, the plan is set up to be shared: people who can view it see the plan, contributors and editors can change it, and only they can see speaker candidates. \*
 
 ## Design and access
 
-- Works on phones and desktops, in light and dark mode.
+- Works on phones and desktops. Starts in dark mode, with a light "Paper" mode in the menu.
 - Labelled controls and visible keyboard focus.
-- Plain HTML, CSS and JavaScript with no install or build step. Fonts load from Google Fonts, with fallbacks offline.
+- Plain HTML, CSS and JavaScript with no install or build step. Fonts load from Google Fonts, with fallbacks offline. The server needs Node but no packages.
 
-\* Works only in the Claude artifact. The suggestion and SEO buttons were tested with stand-in replies, not yet with live Claude.
+\* Runs in the Claude artifact, and on the Node server as described above. Not yet tried in the live artifact, which also doesn't have the new look yet. The suggestion and SEO buttons were tested with stand-in replies, not yet with live Claude.
 
 ## Not included
 
-- No sign-up, ticketing or attendee list.
-- No sending of messages, and no calendar sync.
+- No public sign-up page. Organisers add attendees themselves.
+- No sending of messages. WhatsApp and email links open a draft for you to send.
+- No calendar sync. The calendar file is added by hand.
 - No live venue availability or booking.
-- No export file. Text can be copied.
+- No sign-in or user roles on the server.
 - No publishing to ai-baithak.com and no search ranking data. The SEO code is copied across by hand.
-- No automatic update of the past session list.
+- No automatic update of the past session list. The site check only points out what looks new.

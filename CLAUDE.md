@@ -7,7 +7,7 @@ Single-page planner for AI Baithak sessions. The core is `index.html`; newer fea
 
 Read `docs/CONTEXT.md` for purpose and rules, and `docs/DATA.md` before touching data or scoring.
 
-- Run: `python -m http.server 8765`, then open http://localhost:8765. No automated tests; use the checklist in `CONTRIBUTING.md`.
+- Run: `python -m http.server 8765`, then open http://localhost:8765. For the server, run `node server/index.mjs`. Test it with `node tests/smoke.mjs`; check the page using the list in `CONTRIBUTING.md`.
 - State is in `mem`. Change it only through `put`, `setP` or `remove`, which save and call `render()`.
 - `render()` rebuilds the lists, so keep stable `id`s on controls to preserve focus.
 - Pass every user, database or AI value through `esc()` before putting it in HTML. Link only `http(s)` URLs.
