@@ -16,6 +16,7 @@
     'features/ui/ops-studio.js',
     'features/ui/command-palette.js',
   ];
+  if (!window.BaithakAPI) MODULES.unshift('public/baithak-sdk.js');
 
   function loadAt(i) {
     if (i >= MODULES.length) return;
