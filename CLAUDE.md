@@ -1,0 +1,15 @@
+# Instructions for AI assistants
+
+Single-page planner for AI Baithak sessions. The whole app is `index.html`: plain HTML, CSS and JavaScript, no build step.
+
+Read `docs/CONTEXT.md` for purpose and rules, and `docs/DATA.md` before touching data or scoring.
+
+- Run: `python -m http.server 8765`, then open http://localhost:8765. No automated tests; use the checklist in `CONTRIBUTING.md`.
+- State is in `mem`. Change it only through `put`, `setP` or `remove`, which save and call `render()`.
+- `render()` rebuilds the lists, so keep stable `id`s on controls to preserve focus.
+- Pass every user, database or AI value through `esc()` before putting it in HTML. Link only `http(s)` URLs.
+- `window.claude` is optional. The app must work fully without it, apart from the two AI buttons.
+- Keep topic and venue `id`s and the order of `must` and `BASICS`, because saved data depends on them.
+- Never invent venue facts, speakers or numbers. Unknown stays unknown.
+- Never commit candidate names or assessments. The repository is public.
+- Update the docs when behaviour or data fields change.
