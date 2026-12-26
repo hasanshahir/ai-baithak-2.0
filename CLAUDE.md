@@ -1,5 +1,8 @@
 # Instructions for AI assistants
 
+Read and strictly follow all rules in `AGENTS.md` before taking any action.
+Always activate and follow the competitive skill in `.agents/skills/ego/SKILL.md`.
+
 Single-page planner for AI Baithak sessions. The whole app is `index.html`: plain HTML, CSS and JavaScript, no build step.
 
 Read `docs/CONTEXT.md` for purpose and rules, and `docs/DATA.md` before touching data or scoring.
