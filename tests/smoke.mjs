@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import vm from 'node:vm';
 import { createAppServer } from '../server/index.mjs';
 
 const dataFile = path.join(os.tmpdir(), `baithak-smoke-${Date.now()}.json`);
@@ -356,7 +357,7 @@ async function run() {
     await put('/api/db/speakers/private1', { name: secrets[1], about: 'x' });
     await put('/api/db/plan/current', { topic: 'whatsapp', speaker: 'private1', venue: 'colabs', seats: 5 });
     await put('/api/sessions/archive', { notes: secrets[2] }, 'POST');
-    await put('/api/db/topics/feedend', { t: 'FEED_END' });
+    await put('/api/db/plan/feedend', { marker: 'FEED_END' });
     let feedTimer;
     await Promise.race([
       feedDone,
@@ -388,7 +389,54 @@ async function run() {
     assert.ok(publicViews[1][1].includes('Public Name'), 'Snapshot must still list attendees by name');
     logPass('14', 'Public views hide contacts, speakers and team notes');
 
-    console.log('ALL SMOKE CHECKS PASSED (14/14)');
+    // 15. Every SDK method must call an address the server has, and get the expected shape back
+    const sdkWindow = {};
+    vm.runInNewContext(fs.readFileSync(new URL('../public/baithak-sdk.js', import.meta.url), 'utf8'), {
+      window: sdkWindow,
+      fetch: (url, init) => fetch(`${baseUrl}${url}`, init),
+      encodeURIComponent,
+    });
+    const sdk = sdkWindow.BaithakAPI;
+    const sdkRsvp = await sdk.registerRsvp({ name: 'SDK Attendee' });
+    const sdkCalls = {
+      health: [[], 'ok'],
+      getState: [[], 'collections'],
+      getReadiness: [[], 'score'],
+      getAnalytics: [[], 'rsvp'],
+      getActivity: [[5], 'items'],
+      checkDate: [['2027-02-14', '14:00'], 'warnings'],
+      suggestTopics: [[1], null],
+      checkTopicOverlap: [['Build an agent'], null],
+      voteTopic: [['quiz', 1, 'sdk-voter'], 'votes'],
+      verifySpeakerLink: [['http://127.0.0.1/', 'quiz'], 'blocked'],
+      getCoHostMatches: [['quiz'], 'matches'],
+      searchVenues: [[{ area: 'Saddar', seats: 40 }], null],
+      getOutreachReminders: [[], 'flagged'],
+      getOutreachPack: [[], 'venueRequest'],
+      getRsvps: [[], 'items'],
+      registerRsvp: [[{ name: 'SDK Attendee 2' }], 'rsvp'],
+      checkInRsvp: [[sdkRsvp.rsvp.id, true], 'rsvp'],
+      cancelRsvp: [[sdkRsvp.rsvp.id], 'summary'],
+      archiveSession: [[{ notes: 'SDK' }], 'archived'],
+      checkOfficialSiteSync: [[], 'upToDate'],
+      importBackup: [[{ topics: {} }, true], 'collections'],
+    };
+    const untested = Object.keys(sdk).filter(
+      (k) => typeof sdk[k] === 'function' && k !== 'subscribe' && !sdkCalls[k]
+    );
+    assert.deepEqual(untested, [], 'Add new SDK methods to this check');
+    for (const [name, [args, expected]] of Object.entries(sdkCalls)) {
+      if (expected === 'blocked') {
+        await assert.rejects(sdk[name](...args), (err) => !/route not found/i.test(err.message), `${name}: wrong address`);
+        continue;
+      }
+      const reply = await sdk[name](...args).catch((err) => assert.fail(`${name}: ${err.message}`));
+      if (expected) assert.ok(expected in reply, `${name} reply must include "${expected}"`);
+    }
+    assert.equal((await sdk.checkDate('2027-02-14', '14:00')).date, '2027-02-14');
+    logPass('15', 'Every SDK method reaches a real endpoint');
+
+    console.log('ALL SMOKE CHECKS PASSED (15/15)');
   } finally {
     if (app && typeof app.stop === 'function') {
       await app.stop();

@@ -38,7 +38,7 @@
 
     getState: function (opts) {
       var qs = opts && opts.public ? '?mode=public' : '';
-      return request('/api/state' + qs);
+      return request('/api/db' + qs);
     },
 
     getReadiness: function () {
@@ -55,10 +55,7 @@
     },
 
     checkDate: function (date, time) {
-      return request('/api/date/check', {
-        method: 'POST',
-        body: { date: date, time: time }
-      });
+      return request('/api/date-check?date=' + encodeURIComponent(date || '') + '&time=' + encodeURIComponent(time || ''));
     },
 
     suggestTopics: function (count) {
@@ -77,7 +74,7 @@
     },
 
     voteTopic: function (topicId, delta, voterId) {
-      return request('/api/topics/' + encodeURIComponent(topicId) + '/vote', {
+      return request('/api/votes/' + encodeURIComponent(topicId), {
         method: 'POST',
         body: {
           delta: delta === undefined ? 1 : delta,
@@ -87,7 +84,7 @@
     },
 
     verifySpeakerLink: function (url, topicId) {
-      return request('/api/speakers/verify', {
+      return request('/api/speakers/verify-link', {
         method: 'POST',
         body: {
           url: url,
@@ -98,7 +95,7 @@
 
     getCoHostMatches: function (topicId) {
       var qs = topicId ? '?topicId=' + encodeURIComponent(topicId) : '';
-      return request('/api/speakers/cohost-matches' + qs);
+      return request('/api/speakers/cohost-match' + qs);
     },
 
     searchVenues: function (params) {
@@ -117,7 +114,7 @@
     },
 
     getOutreachPack: function () {
-      return request('/api/outreach/pack');
+      return request('/api/outreach');
     },
 
     getRsvps: function () {
@@ -145,14 +142,14 @@
     },
 
     archiveSession: function (payload) {
-      return request('/api/archive', {
+      return request('/api/sessions/archive', {
         method: 'POST',
         body: payload
       });
     },
 
     checkOfficialSiteSync: function () {
-      return request('/api/archive/sync');
+      return request('/api/baithak/sync');
     },
 
     exportUrls: {

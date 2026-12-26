@@ -21,16 +21,11 @@ These also need the Node server (`node server/index.mjs`):
 | **Live sharing** | Everyone connected sees the same plan update |
 | **Readiness score** | How close the session is to ready, out of 100 |
 | **RSVPs** | An attendee list kept by organisers, with a waitlist and check-in |
+| **Date check** | Warnings for Ramadan, Eid, holidays and Friday prayers, with other dates to try |
+| **Speaker tools** | Reads a candidate's GitHub or web page for evidence, and suggests co-host pairs |
+| **Outreach** | Nine ready-written messages, including Roman Urdu, LinkedIn and X |
+| **Archive** | Save a finished session with attendance and notes, and check ai-baithak.com for new ones |
 | **Exports** | Calendar file, session brief, printable run sheet, venue and RSVP lists, and a snapshot |
-
-## Built, but not working in the page yet
-
-The server can do these, but the page calls the wrong addresses, so they show an error:
-
-- Karachi date check for Ramadan, Eid, holidays and Friday prayers
-- Speaker link check and co-host matching
-- Nine outreach messages, including Roman Urdu, LinkedIn and X
-- Archiving a session, and checking ai-baithak.com for new sessions
 
 ## Limits to know
 

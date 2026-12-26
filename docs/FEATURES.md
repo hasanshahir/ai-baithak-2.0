@@ -98,8 +98,6 @@ Everything the session planner does today. For how the scoring and data work, se
 
 A panel under the overview board with five tabs.
 
-**Known problem:** the date check, link check, co-host matching, outreach messages, archiving and site check work on the server but show an error in the page. `public/baithak-sdk.js` calls addresses that `server/index.mjs` doesn't have. RSVPs, the readiness score and exports load normally.
-
 **Readiness & Date**
 - A readiness score out of 100: topic 20, speaker 30, room 30, date 20, with a list of what is blocking it.
 - A date check for Ramadan, Eid, Ashura, public holidays, Friday prayers and weekdays, with other dates to try. Islamic dates are estimates.
@@ -120,8 +118,8 @@ A panel under the overview board with five tabs.
 **Exports & Archive**
 - Calendar file, session brief, printable run sheet, venue list, attendee list without contacts, and a JSON snapshot.
 - The snapshot leaves out attendee contacts, speakers, venue notes, session notes and the activity log. It still lists attendees by name, so check before sharing it.
-- Compare ai-baithak.com with the built-in session list.
-- Archive a session with attendance and notes, which also updates the venue's history. **Ticking "reset for next session" deletes all RSVPs** and moves the date on about three weeks, so export the list first. The export leaves out contacts, so note down any you need.
+- Compare ai-baithak.com with the built-in session list. It can also list page headings or sessions already known, so check each result.
+- Archive a session with attendance and notes, which also updates the venue's history. **Ticking "reset for next session" deletes all RSVPs** (it asks first) and moves the date on about three weeks, so export the list first. The export leaves out contacts, so note down any you need.
 
 Also available through the API but not in the studio: one vote per voter ID, venue follow-up reminders, session analytics, backup import and an activity log.
 

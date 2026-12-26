@@ -458,7 +458,7 @@
     archiveCard += '<form id="ca-ops-archive-form" class="ca-ops-form">';
     archiveCard += '<input name="actualAttendance" type="number" min="0" step="1" placeholder="Actual attendance (optional)">';
     archiveCard += '<textarea name="notes" placeholder="Session notes (what worked, venue quirks)…" style="min-height:84px"></textarea>';
-    archiveCard += '<label class="ck" style="margin:0"><input type="checkbox" name="resetForNext">Advance +21 days &amp; reset for next session</label>';
+    archiveCard += '<label class="ck" style="margin:0"><input type="checkbox" name="resetForNext">Advance +21 days &amp; reset for next session (deletes all RSVPs)</label>';
     archiveCard += '<button type="submit" class="ca-btn-sm main">ARCHIVE SESSION</button>';
     archiveCard += '</form>';
     if (state.archiveResult) {
@@ -769,6 +769,7 @@
         }
       } else if (e.target.id === 'ca-ops-archive-form') {
         var afd = new FormData(e.target);
+        if (afd.get('resetForNext') && !global.confirm('Reset for the next session? This clears the topic, speaker and room, and permanently deletes all RSVPs.')) return;
         var rawAtt = afd.get('actualAttendance');
         var actualAttendance = rawAtt === '' || rawAtt === null ? null : Number(rawAtt);
         try {
