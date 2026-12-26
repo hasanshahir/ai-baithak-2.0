@@ -116,7 +116,8 @@ A panel under the overview board with five tabs.
 - Copy each one, or open it as a draft in WhatsApp or, where offered, email.
 
 **Exports & Archive**
-- Calendar file, session brief, printable run sheet, venue list, attendee list without contacts, and a public snapshot without speakers.
+- Calendar file, session brief, printable run sheet, venue list, attendee list without contacts, and a JSON snapshot.
+- **Known problem:** the snapshot is labelled public-safe, but it still contains attendee contacts and the speaker names of archived sessions. Don't share it until this is fixed.
 - Compare ai-baithak.com with the built-in session list.
 - Archive a session with attendance and notes, which also updates the venue's history. **Ticking "reset for next session" deletes all RSVPs** and moves the date on about three weeks, so export the list first. The export leaves out contacts, so note down any you need.
 
