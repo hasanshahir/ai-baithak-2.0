@@ -619,8 +619,8 @@ export function createAppServer({
     throw httpError(404, `Route not found: ${method} ${pathname}`);
   }
 
-  const server = http.createServer((req, res) => {
-    handleRequest(req, res).catch((err) => {
+  const wrappedHandler = (req, res) => {
+    return handleRequest(req, res).catch((err) => {
       if (res.headersSent) {
         try {
           res.end();
@@ -632,7 +632,9 @@ export function createAppServer({
       const statusCode = Number(err?.statusCode) || 500;
       sendJson(res, statusCode, { error: err?.message || 'Internal server error' });
     });
-  });
+  };
+
+  const server = http.createServer(wrappedHandler);
 
   function start() {
     return new Promise((resolve, reject) => {
@@ -669,7 +671,7 @@ export function createAppServer({
     });
   }
 
-  return { server, store, start, stop };
+  return { server, store, handler: wrappedHandler, start, stop };
 }
 
 const isDirectRun =
