@@ -339,7 +339,56 @@ async function run() {
     assert.equal(archiveRes.json?.archived?.actualAttendance, 24);
     logPass('13', 'POST /api/sessions/archive archived session cleanly');
 
-    console.log('ALL SMOKE CHECKS PASSED (13/13)');
+    // 14. No public view may reveal contacts, speakers or team notes
+    const secrets = ['private@example.com', 'Private Speaker', 'Private note'];
+    const put = (route, body, method = 'PUT') => fetchJson(baseUrl, route, { method, body });
+    const feedAbort = new AbortController();
+    const feed = await fetch(`${baseUrl}/api/events?mode=public`, { signal: feedAbort.signal });
+    let feedText = '';
+    const feedDone = (async () => {
+      const decoder = new TextDecoder();
+      for await (const chunk of feed.body) {
+        feedText += decoder.decode(chunk, { stream: true });
+        if (feedText.includes('FEED_END')) return;
+      }
+    })();
+    await put('/api/rsvps', { name: 'Public Name', contact: secrets[0] }, 'POST');
+    await put('/api/db/speakers/private1', { name: secrets[1], about: 'x' });
+    await put('/api/db/plan/current', { topic: 'whatsapp', speaker: 'private1', venue: 'colabs', seats: 5 });
+    await put('/api/sessions/archive', { notes: secrets[2] }, 'POST');
+    await put('/api/db/topics/feedend', { t: 'FEED_END' });
+    let feedTimer;
+    await Promise.race([
+      feedDone,
+      new Promise((_, reject) => {
+        feedTimer = setTimeout(() => reject(new Error('Public feed did not deliver in time')), 5000);
+      }),
+    ]).finally(() => clearTimeout(feedTimer));
+    feedAbort.abort();
+
+    const privateText = await (await fetch(`${baseUrl}/api/db`)).text();
+    for (const secret of secrets) assert.ok(privateText.includes(secret), `Test data missing: ${secret}`);
+
+    const publicRoutes = [
+      '/api/export/snapshot.json',
+      '/api/export/rsvps.csv',
+      '/api/rsvps?mode=public',
+      '/api/db?mode=public',
+      ...['speakers', 'rsvps', 'archive', 'venues', 'activity'].map((c) => `/api/db/${c}?mode=public`),
+    ];
+    const publicViews = [['/api/events?mode=public', feedText]];
+    for (const route of publicRoutes) {
+      const res = await fetch(`${baseUrl}${route}`);
+      assert.equal(res.status, 200, `${route} must return HTTP 200`);
+      publicViews.push([route, await res.text()]);
+    }
+    for (const [route, text] of publicViews) {
+      for (const secret of secrets) assert.equal(text.includes(secret), false, `${route} leaks "${secret}"`);
+    }
+    assert.ok(publicViews[1][1].includes('Public Name'), 'Snapshot must still list attendees by name');
+    logPass('14', 'Public views hide contacts, speakers and team notes');
+
+    console.log('ALL SMOKE CHECKS PASSED (14/14)');
   } finally {
     if (app && typeof app.stop === 'function') {
       await app.stop();

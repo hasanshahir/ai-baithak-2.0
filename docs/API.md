@@ -51,4 +51,5 @@ All optional — without keys, the server runs in `smart-local` mode (curated Ka
 ## 6. Privacy Rules
 
 - `data/` and `.env*` are listed in `.gitignore` and blocked from static serving — never commit session data or API keys.
-- `?mode=public` (on `/api/db`, `/api/db/:col`, `/api/events`, `/api/rsvps`), `GET /api/export/snapshot.json`, and `GET /api/export/rsvps.csv` strip `speakers` (`{}`) and attendee `email` / `phone` / `contact` fields.
+- `?mode=public` (on `/api/db`, `/api/db/:col`, `/api/events`, `/api/rsvps`) and `GET /api/export/snapshot.json` leave out speakers, the activity log, attendee `email` / `phone` / `contact`, archived `speakerName` / `notes`, and venue `note`. Attendee names stay. The rules are in `lib/privacy.mjs`; add any new private field there. `GET /api/export/rsvps.csv` leaves out contacts.
+- `?mode=public` is not access control: the same routes without it return everything.

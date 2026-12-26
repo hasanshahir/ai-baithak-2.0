@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { isHiddenCollection, toPublicCollections, toPublicDoc } from '../lib/privacy.mjs';
 
 export const ALLOWED_COLLECTIONS = [
   'plan',
@@ -14,7 +15,6 @@ export const ALLOWED_COLLECTIONS = [
 
 const ALLOWED_SET = new Set(ALLOWED_COLLECTIONS);
 const MAX_ACTIVITY = 100;
-const PRIVATE_RSVP_FIELDS = ['email', 'phone', 'contact'];
 
 function httpError(statusCode, message) {
   const err = new Error(message);
@@ -33,25 +33,8 @@ function deepClone(obj) {
   return JSON.parse(JSON.stringify(obj));
 }
 
-function stripPrivateRsvp(doc) {
-  if (!doc || typeof doc !== 'object') return doc;
-  const copy = deepClone(doc);
-  for (const field of PRIVATE_RSVP_FIELDS) {
-    delete copy[field];
-  }
-  return copy;
-}
-
 function sanitizeCollections(collections, includePrivate) {
-  const cloned = deepClone(collections);
-  if (includePrivate) return cloned;
-  cloned.speakers = {};
-  if (cloned.rsvps && typeof cloned.rsvps === 'object') {
-    for (const [id, doc] of Object.entries(cloned.rsvps)) {
-      cloned.rsvps[id] = stripPrivateRsvp(doc);
-    }
-  }
-  return cloned;
+  return includePrivate ? deepClone(collections) : toPublicCollections(collections);
 }
 
 export function createStore(dataFilePath) {
@@ -166,11 +149,11 @@ export function createStore(dataFilePath) {
   function broadcast(event) {
     for (const client of sseClients) {
       if (!client.includePrivate) {
-        if (event.col === 'speakers') continue;
-        if (event.type === 'doc' && event.col === 'rsvps') {
+        if (isHiddenCollection(event.col)) continue;
+        if (event.type === 'doc') {
           writeSseEvent(client.res, event.type, {
             ...event,
-            data: stripPrivateRsvp(event.data),
+            data: toPublicDoc(event.col, event.data),
           });
           continue;
         }

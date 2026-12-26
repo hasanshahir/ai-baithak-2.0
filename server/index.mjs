@@ -27,6 +27,7 @@ import {
   generateRsvpsCSV,
   createSafePublicSnapshot,
 } from '../lib/export.mjs';
+import { toPublicDocs } from '../lib/privacy.mjs';
 import { createStore } from './store.mjs';
 import {
   getRsvpSummary,
@@ -377,13 +378,8 @@ export function createAppServer({
     if (method === 'GET' && dbColMatch) {
       const col = decodeURIComponent(dbColMatch[1]);
       const docs = store.getCollection(col);
-      if (isPublic && col === 'speakers') {
-        sendJson(res, 200, { col, docs: {} });
-        return;
-      }
-      if (isPublic && col === 'rsvps') {
-        const sanitized = store.getAll({ includePrivate: false }).collections.rsvps;
-        sendJson(res, 200, { col, docs: sanitized });
+      if (isPublic) {
+        sendJson(res, 200, { col, docs: toPublicDocs(col, docs) });
         return;
       }
       sendJson(res, 200, { col, docs });

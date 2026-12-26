@@ -117,7 +117,7 @@ A panel under the overview board with five tabs.
 
 **Exports & Archive**
 - Calendar file, session brief, printable run sheet, venue list, attendee list without contacts, and a JSON snapshot.
-- **Known problem:** the snapshot is labelled public-safe, but it still contains attendee contacts and the speaker names of archived sessions. Don't share it until this is fixed.
+- The snapshot leaves out attendee contacts, speakers, venue notes, session notes and the activity log. It still lists attendees by name, so check before sharing it.
 - Compare ai-baithak.com with the built-in session list.
 - Archive a session with attendance and notes, which also updates the venue's history. **Ticking "reset for next session" deletes all RSVPs** and moves the date on about three weeks, so export the list first. The export leaves out contacts, so note down any you need.
 
@@ -133,7 +133,7 @@ Also available through the API but not in the studio: one vote per voter ID, ven
 
 ### Before you put the server online
 
-It runs on your own computer by default. It has no sign-in, and it accepts requests from any website. Anyone who can reach it can read and change speaker assessments and attendee contacts, so don't expose it publicly as it is.
+It runs on your own computer by default. It has no sign-in, and it accepts requests from any website. Anyone who can reach it can read and change speaker assessments and attendee contacts, so don't expose it publicly as it is. The `?mode=public` views hide private details, but nothing makes a visitor use them. This applies to a Vercel deployment too, where saved data is also temporary unless storage is added.
 
 ## Saving and sharing
 
