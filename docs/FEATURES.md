@@ -98,6 +98,8 @@ Everything the session planner does today. For how the scoring and data work, se
 
 A panel under the overview board with five tabs.
 
+**Known problem:** the date check, link check, co-host matching, outreach messages, archiving and site check work on the server but show an error in the page. `public/baithak-sdk.js` calls addresses that `server/index.mjs` doesn't have. RSVPs, the readiness score and exports load normally.
+
 **Readiness & Date**
 - A readiness score out of 100: topic 20, speaker 30, room 30, date 20, with a list of what is blocking it.
 - A date check for Ramadan, Eid, Ashura, public holidays, Friday prayers and weekdays, with other dates to try. Islamic dates are estimates.

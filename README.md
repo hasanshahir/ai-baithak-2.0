@@ -43,6 +43,7 @@ The server has no sign-in, so keep it on your own computer or a trusted network.
 
 ## Read next
 
+- [docs/OVERVIEW.md](docs/OVERVIEW.md): the features on one page, and ideas for the future
 - [docs/FEATURES.md](docs/FEATURES.md): everything the app does, and what it doesn't
 - [docs/CONTEXT.md](docs/CONTEXT.md): what AI Baithak is, its rules, and why the app works as it does
 - [docs/API.md](docs/API.md): the Node server, its endpoints and AI keys
