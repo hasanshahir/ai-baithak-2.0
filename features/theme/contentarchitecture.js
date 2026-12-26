@@ -90,7 +90,7 @@
         delay +
         'ms);">';
       for (var g = 0; g < glyphs.length; g++) {
-        html += '<span data-odometer-glyph="' + esc(glyphs[g]) + '">' + esc(glyphs[g]) + '</span>';
+        html += '<span data-odometer-glyph="' + esc(glyphs[g]) + '"></span>'; // letter is drawn by CSS ::before; text here would double it
       }
       html += '</span></span>';
     }
@@ -131,12 +131,13 @@
       '.ca-nav-inner::-webkit-scrollbar{display:none}',
       '.ca-brand{display:inline-flex;align-items:center;gap:8px;font:700 12px/1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em;white-space:nowrap;padding:4px 6px;color:var(--ink)}',
       '.ca-brand svg{flex:none;color:var(--or)}',
-      '.ca-nav-links{display:flex;align-items:center;gap:4px}',
+      '.ca-nav-links{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none}',
+      '.ca-nav-btn,.ca-pill-btn,.ca-odo,.ca-odo-col{flex:none}',
       '.ca-nav-btn,.ca-pill-btn{min-height:34px;padding:5px 10px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--ink);font:600 13px/1 Manrope,system-ui,sans-serif;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;cursor:pointer;transition:border-color .15s,background-color .15s}',
       '.ca-nav-btn:hover,.ca-pill-btn:hover{background:var(--ca-surface-2);border-color:var(--ca-border)}',
       '.ca-nav-btn.is-active{background:var(--btn);color:var(--btnink);border-color:var(--btn)}',
       '.ca-nav-right{display:flex;align-items:center;gap:6px;flex:none}',
-      '.ca-status-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:999px;border:1px solid var(--ca-border);background:var(--ca-surface-2);font:700 11px/1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.04em;white-space:nowrap}',
+      '.ca-status-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:999px;border:1px solid var(--ca-border);background:var(--ca-surface-2);color:var(--ink);font:700 11px/1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.04em;white-space:nowrap}',
       '.ca-ping{width:7px;height:7px;border-radius:50%;background:var(--ca-muted);display:inline-block;position:relative}',
       '.ca-ping.is-live{background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:caPing 2s infinite}',
       '@keyframes caPing{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}70%{box-shadow:0 0 0 7px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}',
@@ -167,7 +168,7 @@
       '.ca-list{margin:0;padding-left:18px;font-size:14px}.ca-list li{margin:4px 0}',
       '.ca-rsvp-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border:1px solid var(--ca-border);border-radius:8px;background:var(--ca-surface)}',
       '.ca-outreach-card textarea{min-height:110px;font-size:13px;line-height:1.45}',
-      '@media(max-width:720px){body{padding-top:72px}.ca-brand span{display:none}.ca-nav-btn{padding:5px 7px;font-size:12px}}',
+      '@media(max-width:720px){body{padding-top:72px}.ca-brand span,.ca-status-pill{display:none}.ca-nav-btn{padding:5px 7px;font-size:12px}}',
     ].join('\n');
     var st = document.createElement('style');
     st.id = 'ca-theme-styles';

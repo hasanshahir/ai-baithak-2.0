@@ -117,7 +117,7 @@ const CURATED_TOPICS = [
   {
     t: 'Local Whisper Subtitler for Urdu Video',
     d: 'Generate and fix Urdu or bilingual subtitles for short community videos using open speech models on a regular laptop.',
-    why: 'Makes local talks, tutorials, and Baithak recordings accessible to more people in Karachi.',
+    why: 'Makes local talks, tutorials, and baithak recordings accessible to more people in Karachi.',
     l: 2,
     r: [5, 5, 2, 5],
     must: [
@@ -166,7 +166,7 @@ const CURATED_TOPICS = [
       'Can demonstrate an honest "not in the document" fallback',
     ],
     good: [
-      'Is a student, alumni, or campus organiser',
+      'Is a student, graduate, or campus organiser',
       'Has worked with scanned PDFs common at Pakistani universities',
     ],
     ask: [
