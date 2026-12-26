@@ -44,7 +44,8 @@ So the app never fills in an unknown venue detail or ships an example speaker, a
 - **Scores can be argued with.** Topic ratings are the author's judgement, not survey data. Sliders and votes exist to overrule them.
 - **"?" is a real answer.** Most venues don't publish capacity or equipment. The app shows what is unconfirmed instead of guessing.
 - **Evidence over titles.** Degrees and job titles are not requirements.
-- **One file, no build step.** Any volunteer can open and edit it.
+- **No build step.** Any volunteer can open and edit it. Features added after the core go in their own files, so people can work in parallel.
+- **Suggestions explain themselves.** Rule-based and Claude suggestions are labelled, and a person always makes the pick.
 
 ## Known gaps
 

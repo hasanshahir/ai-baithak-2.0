@@ -4,9 +4,18 @@ Everything the session planner does today. For how the scoring and data work, se
 
 ## Pinboard
 
-- Four sticky notes at the top show the current topic, speaker, room and date, with the status of each.
-- Each note opens its section. Sections can be linked to directly: `#topic`, `#speaker`, `#venue`, `#plan`.
+- Five sticky notes at the top show the current topic, speaker, room, date and search listing, with the status of each.
+- Each note opens its section. Sections can be linked to directly: `#topic`, `#speaker`, `#venue`, `#plan`, `#reach`.
 - Until a topic is picked, the top-scoring one stands in and is labelled "Leading by score".
+
+## Suggested picks
+
+- A suggestion for the topic, speaker, room and date, with reasons and, where useful, what to check. "Use this" picks it.
+- By default it follows the planner's own rules, so it works anywhere without AI.
+- **Ask Claude to compare** weighs up the options and names one risk. Claude can only choose from the options listed. \*
+- Elsewhere, **Copy a prompt for any AI** gives you the same question to paste into another assistant.
+- Speaker names are replaced with "Candidate A", "Candidate B" and so on. The description you wrote about each person is still included, so keep names out of it.
+- A Claude suggestion disappears when the facts behind it change.
 
 ## Topic decider
 
@@ -64,6 +73,17 @@ Everything the session planner does today. For how the scoring and data work, se
 - Notes on the gap since session 9, and a warning for dates likely to fall in Ramadan or Eid al-Fitr 2027.
 - Ready-written messages to the venue and the speaker, filled in from the plan, each with a copy button. The app does not send them.
 
+## Get found (SEO)
+
+- A search listing for either people who might attend or people who might speak.
+- A ready-written title, description and web address for the topic, all editable, with a reset.
+- A preview of how it could look in a search result.
+- Checks for length, naming Karachi, saying it is free, a clean web address, and no promises of jobs or certificates.
+- Phrases to use on the page. These are ideas, not measured search volumes.
+- Code to paste into the page's head, including event details for search engines once a room, date and time are set.
+- The speaker's name is left out unless you tick the box.
+- **Improve with Claude** rewrites the listing. \*
+
 ## Saving and sharing
 
 - Choices save automatically and are there after a reload.
@@ -74,9 +94,9 @@ Everything the session planner does today. For how the scoring and data work, se
 
 - Works on phones and desktops, in light and dark mode.
 - Labelled controls and visible keyboard focus.
-- One HTML file with no install or build step. Fonts load from Google Fonts, with fallbacks offline.
+- Plain HTML, CSS and JavaScript with no install or build step. Fonts load from Google Fonts, with fallbacks offline.
 
-\* Works only in the Claude artifact. Built, but not yet tested there.
+\* Works only in the Claude artifact. The suggestion and SEO buttons were tested with stand-in replies, not yet with live Claude.
 
 ## Not included
 
@@ -84,4 +104,5 @@ Everything the session planner does today. For how the scoring and data work, se
 - No sending of messages, and no calendar sync.
 - No live venue availability or booking.
 - No export file. Text can be copied.
+- No publishing to ai-baithak.com and no search ranking data. The SEO code is copied across by hand.
 - No automatic update of the past session list.

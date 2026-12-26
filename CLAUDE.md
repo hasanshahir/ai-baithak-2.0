@@ -3,7 +3,7 @@
 Read and strictly follow all rules in `AGENTS.md` before taking any action.
 Always activate and follow the competitive skill in `.agents/skills/ego/SKILL.md`.
 
-Single-page planner for AI Baithak sessions. The whole app is `index.html`: plain HTML, CSS and JavaScript, no build step.
+Single-page planner for AI Baithak sessions. The core is `index.html`; newer features live in `features/<name>/`. Plain HTML, CSS and JavaScript, no build step.
 
 Read `docs/CONTEXT.md` for purpose and rules, and `docs/DATA.md` before touching data or scoring.
 
@@ -11,7 +11,8 @@ Read `docs/CONTEXT.md` for purpose and rules, and `docs/DATA.md` before touching
 - State is in `mem`. Change it only through `put`, `setP` or `remove`, which save and call `render()`.
 - `render()` rebuilds the lists, so keep stable `id`s on controls to preserve focus.
 - Pass every user, database or AI value through `esc()` before putting it in HTML. Link only `http(s)` URLs.
-- `window.claude` is optional. The app must work fully without it, apart from the two AI buttons.
+- Feature files use `window.Planner`: push a draw function to `Planner.views` and it runs after every render. Never call `setP` inside it.
+- `window.claude` is optional. The app must work fully without it, apart from the AI buttons.
 - Keep topic and venue `id`s and the order of `must` and `BASICS`, because saved data depends on them.
 - Never invent venue facts, speakers or numbers. Unknown stays unknown.
 - Never commit candidate names or assessments. The repository is public.

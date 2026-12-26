@@ -1,6 +1,6 @@
 # Data and scoring
 
-All built-in data sits near the top of the script in `index.html`.
+Topics, venues and past sessions sit near the top of the script in `index.html`. Search titles and phrases are in `features/seo/seo.js`.
 
 ## Topics: `TOPICS`
 
@@ -54,6 +54,12 @@ The code refers to `BASICS` by position (items 4 and 5), so update `verdict` if 
 ## Past sessions: `PAST`
 
 Newest first. After a session, add it to the top and update the "days after session 9" text in `plan()`.
+
+## Search listings: `T` in `features/seo/seo.js`
+
+Keyed by topic `id`: a short name (31 characters or fewer), two search phrases, and the opening of the description (80 characters or fewer). Add an entry for every new built-in topic. Without one, the text is cut down from the topic itself.
+
+Edited listings are saved in the plan under `seo`, keyed by `attend_` or `speak_` plus the topic `id`.
 
 ## Saved data
 
