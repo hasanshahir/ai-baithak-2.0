@@ -31,6 +31,7 @@ Then open http://localhost:8765.
 
 ## Read next
 
+- [docs/FEATURES.md](docs/FEATURES.md): everything the app does, and what it doesn't
 - [docs/CONTEXT.md](docs/CONTEXT.md): what AI Baithak is, its rules, and why the app works as it does
 - [docs/DATA.md](docs/DATA.md): how topics, venues and scores are defined, and how to change them
 - [CONTRIBUTING.md](CONTRIBUTING.md): how to make and check a change
