@@ -3,3 +3,4 @@ Thumbs.db
 .env*
 .claude/settings.local.json
 node_modules/
+data/
